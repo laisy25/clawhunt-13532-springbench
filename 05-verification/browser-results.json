@@ -1,0 +1,258 @@
+{
+  "suite": "springbench-browser",
+  "timestamp": "2026-12-28T22:33:48.030Z",
+  "node": "v24.14.0",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "url": "http://127.0.0.1:<ephemeral>/index.html",
+  "browserExecutable": "chrome.exe",
+  "total": 41,
+  "passed": 41,
+  "failed": 0,
+  "results": [
+    {
+      "name": "app API ready (SpringBench 1.0.0)",
+      "pass": true,
+      "detail": "ready"
+    },
+    {
+      "name": "initial load: standard free preset, paused, t=0",
+      "pass": true,
+      "detail": "m=2, k=200, c=2, x₀=0.15"
+    },
+    {
+      "name": "DOM: four mode tabs, four task tabs, three canvases, transport controls",
+      "pass": true,
+      "detail": "4 tabs / 3 charts / controls present"
+    },
+    {
+      "name": "accessibility: every control and canvas has an accessible name",
+      "pass": true,
+      "detail": "43 controls / 4 canvases named"
+    },
+    {
+      "name": "no external network resources are referenced",
+      "pass": true,
+      "detail": "6 local refs, 0 external"
+    },
+    {
+      "name": "initial closed-form readouts: ω₀=10, ζ=0.0500, c_c=40.00, T_d=0.6291",
+      "pass": true,
+      "detail": "ω₀=10.000, ζ=0.0500, T_d=0.6291, x=15.000 cm"
+    },
+    {
+      "name": "advance 3 s: state, clock, measured period and x readout agree with analytic",
+      "pass": true,
+      "detail": "t=3.00, x=0.002254 m, T_meas=0.629105 s"
+    },
+    {
+      "name": "canvas rendering: stage, time trace, phase portrait and energy chart have ink",
+      "pass": true,
+      "detail": "stage cyan=3415, time/phase/energy ink present"
+    },
+    {
+      "name": "run/pause button toggles state and UI",
+      "pass": true,
+      "detail": "running → paused"
+    },
+    {
+      "name": "step button advances 0.01 s and pauses",
+      "pass": true,
+      "detail": "t=0.010000"
+    },
+    {
+      "name": "fast-forward button reaches 10 s and pauses",
+      "pass": true,
+      "detail": "t=10.000, T_meas=0.629106"
+    },
+    {
+      "name": "number input updates parameter and resets time",
+      "pass": true,
+      "detail": "c=3.5 → reset; restored"
+    },
+    {
+      "name": "logarithmic k slider maps its 0–1000 position to 20–30000 N/m",
+      "pass": true,
+      "detail": "k≈3344.2 N/m"
+    },
+    {
+      "name": "switching to 受迫响应 loads resonance preset and the right controls/readouts",
+      "pass": true,
+      "detail": "resonance preset, forced readouts"
+    },
+    {
+      "name": "forced preset at t=20 s: measured amplitude/phase match the closed form",
+      "pass": true,
+      "detail": "amp=0.251259 m, φ=84.213°"
+    },
+    {
+      "name": "numerical sweep button computes 17 points with <0.5% max deviation (force)",
+      "pass": true,
+      "detail": "17 points, max rel 0.0053%"
+    },
+    {
+      "name": "switching to 隔振设计 loads the isolation preset and hides unused controls",
+      "pass": true,
+      "detail": "isolation preset, T readouts"
+    },
+    {
+      "name": "isolation preset readouts: T=0.1131, T_db=−18.93, sag=3.923 mm, region yes",
+      "pass": true,
+      "detail": "T=0.1131, X=0.0565 mm, sag=3.923 mm"
+    },
+    {
+      "name": "isolation at t=16 s: measured transmissibility matches theory",
+      "pass": true,
+      "detail": "T_meas=0.113087"
+    },
+    {
+      "name": "numerical sweep button computes 17 points with <0.5% max deviation (base)",
+      "pass": true,
+      "detail": "17 points, max rel 0.0211%"
+    },
+    {
+      "name": "task view opens with 临界阻尼标定 and locks the题设 parameters",
+      "pass": true,
+      "detail": "t-critical active, only c adjustable"
+    },
+    {
+      "name": "task 1 临界阻尼: c=20 fails, c=40 passes with no overshoot",
+      "pass": true,
+      "detail": "通过：ζ=1.0000，c=40.00 N·s/m；静止释放后无过冲，12 s 时 |x|=1.39e-51 m。"
+    },
+    {
+      "name": "task 2 共振锁定: f=1.0 Hz fails, f=f_r passes and re-measures amplitude",
+      "pass": true,
+      "detail": "通过：f=1.5756 Hz，f_r=1.5756 Hz（0.00%）；稳态拟合 0.25126 m vs 理论 0.25126 m（0.00%）。"
+    },
+    {
+      "name": "task 3 隔振设计: k=12k/c=30 fails, k=20k/c=10 passes with measured T",
+      "pass": true,
+      "detail": "通过：T=0.1131，静压缩 3.92 mm；数值稳态 T=0.1131（偏差 0.00%）。"
+    },
+    {
+      "name": "task 4 硬弹簧频移: x₀=0.08 fails, x₀=0.12555 passes at T/T₀=0.900",
+      "pass": true,
+      "detail": "通过：x₀=0.126 m，T=0.5655 s，T/T₀=0.9000（目标 0.900±0.005）。"
+    },
+    {
+      "name": "keyboard: Space toggles run, R resets, 1–4 switch views",
+      "pass": true,
+      "detail": "Space/R/2 handled"
+    },
+    {
+      "name": "CSV export: BOM, CRLF, 7 columns, row count and finite values",
+      "pass": true,
+      "detail": "401 rows × 7 columns"
+    },
+    {
+      "name": "PNG export returns a decodable stage image larger than 300×200",
+      "pass": true,
+      "detail": "754×390 px"
+    },
+    {
+      "name": "no app-level errors were recorded during the suite",
+      "pass": true,
+      "detail": "0 errors"
+    },
+    {
+      "name": "deep link ?preset=standard&paused=1&t=3: t=3, paused, x matches analytic",
+      "pass": true,
+      "detail": "t=2.9999999999997806, x=0.002254469198173932, analytic=0.002254469277941954"
+    },
+    {
+      "name": "1440×900: no page scroll and all main regions inside the viewport",
+      "pass": true,
+      "detail": "viewport=1440×900, scroll=1440×900, plots.bottom=864.890625, footer.bottom=890, readouts=15"
+    },
+    {
+      "name": "1024×768: no horizontal overflow; stage canvas has usable size",
+      "pass": true,
+      "detail": "viewport=1024×768, scrollWidth=1024, stage=702×377"
+    },
+    {
+      "name": "deep link ?preset=resonance&t=20: t=20 and measured amplitude matches theory",
+      "pass": true,
+      "detail": "t=20, amp=0.25125943881808704 vs 0.25125943973487924"
+    },
+    {
+      "name": "forced sweep via app API: 17 points, max relative error <0.5%",
+      "pass": true,
+      "detail": "17 points, max=0.0053%"
+    },
+    {
+      "name": "deep link ?preset=isolation&t=16: T=0.1131, measured-T matches theory, sag=3.923 mm",
+      "pass": true,
+      "detail": "t=16, T=0.11308736454579912, Tmeas=0.11308731909179301, sag=3.9226599999999996 mm"
+    },
+    {
+      "name": "base-excitation sweep via app API: 17 points, max relative error <0.5%",
+      "pass": true,
+      "detail": "17 points, max=0.0211%"
+    },
+    {
+      "name": "task t-duffing reaches T/T₀=0.900 and passes the built-in check",
+      "pass": true,
+      "detail": "x0=0.12555, T=0.5654893720879219, pass=true"
+    },
+    {
+      "name": "file:// direct open works: app ready, t=2, no app errors",
+      "pass": true,
+      "detail": "t=1.9999999999998905, errors=0"
+    },
+    {
+      "name": "all network requests stay on the local test server (no CDN/API/fonts)",
+      "pass": true,
+      "detail": "30 requests, external=0"
+    },
+    {
+      "name": "no browser console errors or uncaught exceptions during the run",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no app-level errors on the final page",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "screenshots": [
+    "free-standard-1440x900.png",
+    "layout-1024x768.png",
+    "forced-resonance-sweep-1440x900.png",
+    "isolation-transmissibility-sweep-1440x900.png",
+    "task-duffing-pass-1440x900.png"
+  ],
+  "consoleErrors": [],
+  "requests": [
+    "http://127.0.0.1:61322/index.html?preset=standard&paused=1",
+    "http://127.0.0.1:61322/styles.css",
+    "http://127.0.0.1:61322/src/physics.js",
+    "http://127.0.0.1:61322/src/data.js",
+    "http://127.0.0.1:61322/src/renderer.js",
+    "http://127.0.0.1:61322/src/app.js",
+    "http://127.0.0.1:61322/index.html?preset=standard&paused=1&t=3",
+    "http://127.0.0.1:61322/styles.css",
+    "http://127.0.0.1:61322/src/physics.js",
+    "http://127.0.0.1:61322/src/data.js",
+    "http://127.0.0.1:61322/src/renderer.js",
+    "http://127.0.0.1:61322/src/app.js",
+    "http://127.0.0.1:61322/index.html?preset=resonance&paused=1&t=20",
+    "http://127.0.0.1:61322/styles.css",
+    "http://127.0.0.1:61322/src/physics.js",
+    "http://127.0.0.1:61322/src/data.js",
+    "http://127.0.0.1:61322/src/renderer.js",
+    "http://127.0.0.1:61322/src/app.js",
+    "http://127.0.0.1:61322/index.html?preset=isolation&paused=1&t=16",
+    "http://127.0.0.1:61322/styles.css",
+    "http://127.0.0.1:61322/src/physics.js",
+    "http://127.0.0.1:61322/src/data.js",
+    "http://127.0.0.1:61322/src/renderer.js",
+    "http://127.0.0.1:61322/src/app.js",
+    "http://127.0.0.1:61322/index.html?task=t-duffing&paused=1&t=4",
+    "http://127.0.0.1:61322/styles.css",
+    "http://127.0.0.1:61322/src/physics.js",
+    "http://127.0.0.1:61322/src/data.js",
+    "http://127.0.0.1:61322/src/renderer.js",
+    "http://127.0.0.1:61322/src/app.js"
+  ]
+}

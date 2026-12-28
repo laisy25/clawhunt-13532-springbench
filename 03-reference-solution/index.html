@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="SpringBench 振衡台：弹簧振子自由振动、受迫共振、基础隔振与非线性弹簧的离线交互实验台。">
+  <title>SpringBench 振衡台 · 弹簧振子实验台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8v28" stroke="#7f96b5"></path>
+            <path d="M16 8h5M16 15h5M16 22h5M16 29h5M16 36h5" stroke="#7f96b5" stroke-width="1.2"></path>
+            <path d="M6 22h5l2-7 3 14 3-14 3 14 3-14 2 7h4" stroke="#45c9f6"></path>
+            <rect x="31" y="14" width="9" height="16" rx="2.5" fill="#173150" stroke="#45c9f6"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SpringBench <span>振衡台</span></h1>
+          <p>弹簧振子 · 受迫共振与隔振设计台</p>
+        </div>
+      </div>
+      <nav class="mode-tabs" role="tablist" aria-label="实验视图">
+        <button class="mode-tab is-active" type="button" data-view="free" role="tab" aria-selected="true">自由振动</button>
+        <button class="mode-tab" type="button" data-view="forced" role="tab" aria-selected="false">受迫响应</button>
+        <button class="mode-tab" type="button" data-view="isolation" role="tab" aria-selected="false">隔振设计</button>
+        <button class="mode-tab" type="button" data-view="tasks" role="tab" aria-selected="false">实验任务</button>
+      </nav>
+      <div class="top-status">
+        <span class="run-state" id="run-state" role="status" aria-live="polite">运行中</span>
+        <span class="clock" aria-label="仿真时间"><span>t</span><b id="clock-t">0.00</b><span>s</span></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel controls" aria-label="参数与预设">
+        <div class="panel-head">
+          <div>
+            <h2>参数</h2>
+            <p class="sub" id="controls-sub">调整后从初始条件重启</p>
+          </div>
+          <label class="preset-wrap">
+            <span class="sr-only">预设</span>
+            <select id="preset-select" aria-label="实验预设"></select>
+          </label>
+        </div>
+        <div id="param-grid" class="param-grid"></div>
+        <div class="advanced">
+          <div class="mini">
+            <label for="integrator">积分器</label>
+            <select id="integrator" aria-label="积分器">
+              <option value="rk4">RK4（4 阶）</option>
+              <option value="euler">半隐式 Euler</option>
+            </select>
+          </div>
+          <div class="mini">
+            <label for="dt">步长 dt</label>
+            <select id="dt" aria-label="积分步长"></select>
+          </div>
+        </div>
+        <p class="hint" id="integrator-note"></p>
+      </aside>
+
+      <section class="panel stage-panel" aria-label="弹簧振子实验台">
+        <div class="stage-head">
+          <div class="stage-heading">
+            <h2 id="stage-title">自由振动 · 标准欠阻尼</h2>
+            <p class="mode-note" id="mode-note"></p>
+          </div>
+          <div class="transport" role="group" aria-label="运行控制">
+            <button id="run-btn" class="btn btn-primary" type="button" aria-pressed="true">暂停</button>
+            <button id="step-btn" class="btn" type="button">单步</button>
+            <button id="reset-btn" class="btn" type="button">重置</button>
+            <label class="speed-wrap">
+              <span class="sr-only">运行速度</span>
+              <select id="speed-select" aria-label="运行速度">
+                <option value="1">1×</option>
+                <option value="4">4×</option>
+                <option value="16">16×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="task-card" class="task-card" hidden>
+          <div class="task-tabs" id="task-tabs" role="tablist" aria-label="内置实验任务"></div>
+          <p class="task-target" id="task-target"></p>
+          <p class="task-metrics" id="task-metrics"></p>
+          <div class="task-actions">
+            <button id="task-check-btn" class="btn btn-primary" type="button">提交检查</button>
+            <button id="task-reset-btn" class="btn" type="button">重置题设</button>
+            <span id="task-result" class="task-result" role="status" aria-live="polite" hidden></span>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="stage" aria-label="弹簧振子动画：显示弹簧、质量块、位移、速度与外力"></canvas>
+        </div>
+
+        <div class="stage-foot">
+          <div class="actions">
+            <button id="ff-btn" class="btn" type="button">快进 10 s</button>
+            <button id="csv-btn" class="btn" type="button">导出 CSV</button>
+            <button id="png-btn" class="btn" type="button">导出 PNG</button>
+          </div>
+          <p class="hint" id="stage-hint"></p>
+        </div>
+      </section>
+
+      <aside class="panel readouts" aria-label="实时读数">
+        <div class="panel-head">
+          <div>
+            <h2>实时读数</h2>
+            <p class="sub" id="readout-sub">解析值与采样拟合互验</p>
+          </div>
+          <button id="sweep-btn" class="btn btn-small" type="button">数值扫频</button>
+        </div>
+        <div id="readout-grid" class="readout-grid"></div>
+      </aside>
+    </main>
+
+    <section class="plots" aria-label="曲线与相图">
+      <article class="panel plot-card">
+        <div class="plot-head">
+          <h3>时域响应</h3>
+          <span class="hint" id="time-hint">最近 10 s · x (cm)</span>
+        </div>
+        <div class="plot-wrap">
+          <canvas id="chart-time" aria-label="位移随时间变化曲线"></canvas>
+        </div>
+      </article>
+      <article class="panel plot-card">
+        <div class="plot-head">
+          <h3>相平面</h3>
+          <span class="hint" id="phase-hint">最近 6 s · x (cm) – v (m/s)</span>
+        </div>
+        <div class="plot-wrap">
+          <canvas id="chart-phase" aria-label="位移与速度的相平面轨迹"></canvas>
+        </div>
+      </article>
+      <article class="panel plot-card">
+        <div class="plot-head">
+          <h3 id="third-title">能量衰减 E(t)</h3>
+          <span class="hint" id="third-hint">最近 10 s · E (J)</span>
+        </div>
+        <div class="plot-wrap">
+          <canvas id="chart-third" aria-label="第三张图表：能量曲线或稳态响应曲线"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>空格 运行/暂停 · R 重置 · 1–4 切换视图 · 单步 +0.01 s</span>
+      <span id="footer-status"></span>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <noscript>此页面需要启用 JavaScript 才能运行离线物理仿真。</noscript>
+  </div>
+
+  <script src="src/physics.js"></script>
+  <script src="src/data.js"></script>
+  <script src="src/renderer.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

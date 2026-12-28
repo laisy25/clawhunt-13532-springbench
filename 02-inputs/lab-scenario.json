@@ -1,0 +1,61 @@
+{
+  "id": "springbench-lab-scenario",
+  "title": "精密光学平台基础振动",
+  "provenance": {
+    "origin": "原创合成工程场景",
+    "created": "2026-12-29",
+    "isRealCustomerProject": false,
+    "usesRealMeasurementData": false,
+    "note": "本场景为 SpringBench 任务包编写的教学/评测场景，设备、地面振动与环境参数均为合成值，不对应任何真实实验室、客户或生产数据。"
+  },
+  "gravity": 9.80665,
+  "equipment": {
+    "name": "精密光学平台",
+    "massKg": 8,
+    "staticDeflectionLimitMm": 4.0
+  },
+  "floorDisturbance": {
+    "frequencyHz": 25,
+    "amplitudeMm": 0.5,
+    "targetTransmissibility": 0.12
+  },
+  "isolationTask": {
+    "id": "t-isolation",
+    "fixed": {
+      "m": 8,
+      "baseAmp": 0.0005,
+      "baseFreq": 25,
+      "x0": 0,
+      "v0": 0,
+      "beta": 0,
+      "fc": 0
+    },
+    "adjust": ["k", "c"],
+    "targets": {
+      "transmissibilityMax": 0.12,
+      "staticDeflectionMaxMm": 4.0
+    },
+    "definitions": {
+      "transmissibility": "T = X / Y，基础位移 y(t)=Y cos(2πft)，X 为质量块绝对位移稳态幅值",
+      "staticDeflection": "m·g/k，g=9.80665 m/s²",
+      "isolationRegion": "r = f / f₀ > √2"
+    }
+  },
+  "referenceDefaults": {
+    "standard": { "m": 2, "k": 200, "c": 2, "x0": 0.15, "v0": 0 },
+    "resonance": {
+      "m": 2,
+      "k": 200,
+      "c": 4,
+      "forceAmp": 10,
+      "driveFreq": 1.5755
+    },
+    "isolationExample": {
+      "m": 8,
+      "k": 20000,
+      "c": 10,
+      "baseAmp": 0.0005,
+      "baseFreq": 25
+    }
+  }
+}

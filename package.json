@@ -1,0 +1,16 @@
+{
+  "name": "springbench-task-package",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SpringBench 振衡台 — a complete spring-oscillator Visual Coding expert task package (reference app, inputs, rubric, verification).",
+  "license": "MIT",
+  "scripts": {
+    "test": "node 03-reference-solution/tests/physics.test.cjs",
+    "test:browser": "node 03-reference-solution/tests/run-browser-checks.cjs",
+    "verify": "npm test && npm run test:browser",
+    "build:answer-key": "node tools/build-answer-key.cjs",
+    "build:rubric": "node tools/build-rubric.cjs",
+    "build:mockup": "node tools/make-mockup-svg.cjs",
+    "manifest": "node tools/make-manifest.cjs"
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "schema": "springbench-answer-key/v1",
+  "generatedAt": "2026-12-28T22:27:40.957Z",
+  "generator": "tools/build-answer-key.cjs (closed-form relations + included numerical solver)",
+  "note": "All values are derived from the equations in the brief and the reference physics kernel. The rubric quotes the rounded values below and allows the stated tolerances.",
+  "standard": {
+    "params": {
+      "m": 2,
+      "k": 200,
+      "c": 2,
+      "x0": 0.15,
+      "v0": 0,
+      "excitation": "free"
+    },
+    "omega0": 10,
+    "fn": 1.591549430919,
+    "zeta": 0.05,
+    "cCrit": 40,
+    "omegaD": 9.987492177719,
+    "Td": 0.629105404578,
+    "T0": 0.628318530718,
+    "Q": 10,
+    "delta": 0.314552702289,
+    "measuredPeriod": 0.629105474,
+    "measuredZeta": 0.049995043,
+    "measuredDelta": 0.314521437,
+    "simVsAnalytic": {
+      "maxAbsX": 9.205545700718964e-11,
+      "maxAbsV": 9.183208915519714e-10,
+      "dt": 0.001,
+      "horizon": 6
+    }
+  },
+  "forced": {
+    "params": {
+      "m": 2,
+      "k": 200,
+      "c": 4,
+      "x0": 0,
+      "v0": 0,
+      "excitation": "force",
+      "forceAmp": 10,
+      "driveFreq": 1.5755
+    },
+    "zeta": 0.1,
+    "settleSeconds": 8,
+    "r": 0.989915845146,
+    "amplitudeAtPreset": 0.251259439735,
+    "phaseAtPresetRad": 1.469786093767,
+    "phaseAtPresetDeg": 84.21253996,
+    "resonanceFreq": 1.575553553275,
+    "resonancePeak": 0.251259453815,
+    "measuredAmplitude20s": 0.251259439,
+    "measuredPhaseDeg20s": 84.212540302,
+    "measuredRelativeError": 4e-9
+  },
+  "isolation": {
+    "params": {
+      "m": 8,
+      "k": 20000,
+      "c": 10,
+      "x0": 0,
+      "v0": 0,
+      "excitation": "base",
+      "baseAmp": 0.0005,
+      "baseFreq": 25
+    },
+    "omega0": 50,
+    "fn": 7.957747154595,
+    "zeta": 0.0125,
+    "r": 3.14159265359,
+    "T": 0.113087364546,
+    "Tdb": -18.931718337,
+    "xAmplitudeMm": 0.056543682273,
+    "staticDeflectionMm": 3.92266,
+    "isolationRegion": true,
+    "settleSeconds": 12.8,
+    "measuredT16s": 0.113087319,
+    "TAtSqrt2": 1,
+    "transmissibilityAt3": 0.145365530138,
+    "taskStart": {
+      "params": {
+        "m": 8,
+        "k": 12000,
+        "c": 30,
+        "baseAmp": 0.0005,
+        "baseFreq": 25,
+        "excitation": "base"
+      },
+      "T": 0.069517268015,
+      "staticDeflectionMm": 6.537766667,
+      "expectedVerdict": "fail (static sag > 4.00 mm)"
+    }
+  },
+  "duffing": {
+    "params": {
+      "m": 2,
+      "k": 200,
+      "c": 0,
+      "beta": 4000,
+      "x0": 0.18,
+      "v0": 0,
+      "excitation": "free"
+    },
+    "T0": 0.628318530718,
+    "TAt018": 0.51658702962,
+    "ratioAt018": 0.822173793011,
+    "measuredTAt018": 0.516587029668,
+    "measuredRatio": 0.822173793089,
+    "periodAt008": 0.600266400758,
+    "x0ForRatio090": 0.125553187,
+    "periodAtX0For090": 0.565486677646,
+    "targetTolerances": {
+      "ratio": 0.005,
+      "simDt": "1/2000 s",
+      "horizonSeconds": 6
+    }
+  },
+  "friction": {
+    "params": {
+      "m": 2,
+      "k": 200,
+      "c": 0.2,
+      "fc": 0.6,
+      "x0": 0.15,
+      "v0": 0,
+      "excitation": "free"
+    },
+    "bandHalfWidth": 0.003,
+    "finalX": -0.000531100712,
+    "finalV": 0,
+    "lastNonZeroVelocitySeconds": 6.61,
+    "finalEnergyJ": 0.000028206797,
+    "firstMinX": -0.141704653,
+    "firstHalfCycleLoss": 0.008295347,
+    "expectedApproxHalfCycleLoss": 0.006,
+    "noCreep": "final position unchanged when continued to 60 s",
+    "dtConvergence": "stop position differs by 6.7e-6 m between dt=1/1000 and 1/4000"
+  },
+  "sweep": {
+    "force": {
+      "method": "17 points, RK4 dt=1/500, samples every 1/250, fit over last 3 cycles; settle = min(60, 8/(ζω₀))",
+      "rMin": 0.35,
+      "rMax": 2.6,
+      "points": [
+        {
+          "r": 0.35,
+          "f": 0.557042301,
+          "value": 0.056799610367,
+          "theory": 0.056799618989,
+          "relError": 1.51805e-7
+        },
+        {
+          "r": 0.490625,
+          "f": 0.78085394,
+          "value": 0.065308231402,
+          "theory": 0.065308139639,
+          "relError": 0.000001405083
+        },
+        {
+          "r": 0.63125,
+          "f": 1.004665578,
+          "value": 0.081350803839,
+          "theory": 0.081349812046,
+          "relError": 0.000012191717
+        },
+        {
+          "r": 0.771875,
+          "f": 1.228477217,
+          "value": 0.115558292472,
+          "theory": 0.115557434838,
+          "relError": 0.000007421716
+        },
+        {
+          "r": 0.9125,
+          "f": 1.452288856,
+          "value": 0.201930097597,
+          "theory": 0.201931330315,
+          "relError": 0.000006104637
+        },
+        {
+          "r": 1.053125,
+          "f": 1.676100494,
+          "value": 0.210790444656,
+          "theory": 0.210800429923,
+          "relError": 0.000047368339
+        },
+        {
+          "r": 1.19375,
+          "f": 1.899912133,
+          "value": 0.102557939757,
+          "theory": 0.102563343633,
+          "relError": 0.00005268818
+        },
+        {
+          "r": 1.334375,
+          "f": 2.123723772,
+          "value": 0.060611151282,
+          "theory": 0.060612030385,
+          "relError": 0.000014503758
+        },
+        {
+          "r": 1.475,
+          "f": 2.347535411,
+          "value": 0.041252434791,
+          "theory": 0.04125166629,
+          "relError": 0.000018629575
+        },
+        {
+          "r": 1.615625,
+          "f": 2.571347049,
+          "value": 0.030445010051,
+          "theory": 0.030444279719,
+          "relError": 0.000023989147
+        },
+        {
+          "r": 1.75625,
+          "f": 2.795158688,
+          "value": 0.023654118873,
+          "theory": 0.023654061237,
+          "relError": 0.000002436611
+        },
+        {
+          "r": 1.896875,
+          "f": 3.018970327,
+          "value": 0.019042408524,
+          "theory": 0.019042638869,
+          "relError": 0.000012096272
+        },
+        {
+          "r": 2.0375,
+          "f": 3.242781965,
+          "value": 0.015734511655,
+          "theory": 0.015734931093,
+          "relError": 0.000026656508
+        },
+        {
+          "r": 2.178125,
+          "f": 3.466593604,
+          "value": 0.013263980732,
+          "theory": 0.013264411847,
+          "relError": 0.00003250161
+        },
+        {
+          "r": 2.31875,
+          "f": 3.690405243,
+          "value": 0.011360813504,
+          "theory": 0.0113607891,
+          "relError": 0.000002148117
+        },
+        {
+          "r": 2.459375,
+          "f": 3.914216882,
+          "value": 0.009857511253,
+          "theory": 0.009857207802,
+          "relError": 0.000030784712
+        },
+        {
+          "r": 2.6,
+          "f": 4.13802852,
+          "value": 0.008645531155,
+          "theory": 0.008645396722,
+          "relError": 0.000015549635
+        }
+      ],
+      "maxRelError": 0.00005268818
+    },
+    "base": {
+      "method": "17 points, RK4 dt=1/500, samples every 1/250, fit over last 3 cycles; settle = min(60, 8/(ζω₀))",
+      "rMin": 0.25,
+      "rMax": 3.6,
+      "points": [
+        {
+          "r": 0.25,
+          "f": 1.989436789,
+          "value": 1.066667426701,
+          "theory": 1.06666379642,
+          "relError": 0.000003403398
+        },
+        {
+          "r": 0.459375,
+          "f": 3.655590099,
+          "value": 1.267434139203,
+          "theory": 1.267417229325,
+          "relError": 0.000013341998
+        },
+        {
+          "r": 0.66875,
+          "f": 5.32174341,
+          "value": 1.808590938164,
+          "theory": 1.808485256295,
+          "relError": 0.000058436677
+        },
+        {
+          "r": 0.878125,
+          "f": 6.98789672,
+          "value": 4.349982361507,
+          "theory": 4.349879414128,
+          "relError": 0.00002366672
+        },
+        {
+          "r": 1.0875,
+          "f": 8.654050031,
+          "value": 5.415964266385,
+          "theory": 5.417108773426,
+          "relError": 0.000211276363
+        },
+        {
+          "r": 1.296875,
+          "f": 10.320203341,
+          "value": 1.46556778229,
+          "theory": 1.465638245454,
+          "relError": 0.000048076778
+        },
+        {
+          "r": 1.50625,
+          "f": 11.986356652,
+          "value": 0.788353005226,
+          "theory": 0.788364540296,
+          "relError": 0.000014631645
+        },
+        {
+          "r": 1.715625,
+          "f": 13.652509962,
+          "value": 0.514948255352,
+          "theory": 0.514917972426,
+          "relError": 0.000058811165
+        },
+        {
+          "r": 1.925,
+          "f": 15.318663273,
+          "value": 0.369944237239,
+          "theory": 0.369969601695,
+          "relError": 0.000068558216
+        },
+        {
+          "r": 2.134375,
+          "f": 16.984816583,
+          "value": 0.281620382029,
+          "theory": 0.28161830897,
+          "relError": 0.000007361235
+        },
+        {
+          "r": 2.34375,
+          "f": 18.650969894,
+          "value": 0.222916945951,
+          "theory": 0.222923081556,
+          "relError": 0.000027523415
+        },
+        {
+          "r": 2.553125,
+          "f": 20.317123204,
+          "value": 0.181566225094,
+          "theory": 0.181567001871,
+          "relError": 0.000004278183
+        },
+        {
+          "r": 2.7625,
+          "f": 21.983276515,
+          "value": 0.151148990255,
+          "theory": 0.151148577623,
+          "relError": 0.000002729978
+        },
+        {
+          "r": 2.971875,
+          "f": 23.649429825,
+          "value": 0.128024484508,
+          "theory": 0.12802679363,
+          "relError": 0.00001803624
+        },
+        {
+          "r": 3.18125,
+          "f": 25.315583136,
+          "value": 0.109983889099,
+          "theory": 0.109986931853,
+          "relError": 0.00002766469
+        },
+        {
+          "r": 3.390625,
+          "f": 26.981736446,
+          "value": 0.095607405186,
+          "theory": 0.095609865236,
+          "relError": 0.00002573008
+        },
+        {
+          "r": 3.6,
+          "f": 28.647889757,
+          "value": 0.083947856137,
+          "theory": 0.083947609124,
+          "relError": 0.000002942462
+        }
+      ],
+      "maxRelError": 0.000211276363
+    }
+  },
+  "criticalTask": {
+    "m": 2,
+    "k": 200,
+    "x0": 0.15,
+    "v0": 0,
+    "beta": 0,
+    "fc": 0,
+    "cAtPass": 40,
+    "zetaAtPass": 1,
+    "offTargetC": 20,
+    "criteria": {
+      "zetaAbs": 0.002,
+      "noOvershootToleranceM": 0.0001,
+      "settle12sAbsM": 0.0005
+    }
+  },
+  "resonanceTask": {
+    "m": 2,
+    "k": 200,
+    "c": 4,
+    "forceAmp": 10,
+    "x0": 0,
+    "v0": 0,
+    "beta": 0,
+    "fc": 0,
+    "offTargetDriveFreq": 1,
+    "passDriveFreq": 1.5755535532749356,
+    "criteria": {
+      "relativeFrequencyError": 0.005,
+      "fitHorizonSeconds": 20,
+      "amplitudeRelativeError": 0.02
+    }
+  },
+  "isolationTask": {
+    "m": 8,
+    "baseAmp": 0.0005,
+    "baseFreq": 25,
+    "x0": 0,
+    "v0": 0,
+    "beta": 0,
+    "fc": 0,
+    "offTarget": {
+      "k": 12000,
+      "c": 30
+    },
+    "passingExample": {
+      "k": 20000,
+      "c": 10
+    },
+    "criteria": {
+      "TMax": 0.12,
+      "staticDeflectionMaxMm": 4,
+      "measuredTHorizonSeconds": 16,
+      "measuredTRelativeError": 0.03
+    }
+  },
+  "duffingTask": {
+    "m": 2,
+    "k": 200,
+    "c": 0,
+    "beta": 4000,
+    "v0": 0,
+    "fc": 0,
+    "offTargetX0": 0.08,
+    "passingX0Example": 0.12555,
+    "criteria": {
+      "ratioTarget": 0.9,
+      "ratioTolerance": 0.005,
+      "horizonSeconds": 6,
+      "simDt": "1/2000"
+    }
+  }
+}

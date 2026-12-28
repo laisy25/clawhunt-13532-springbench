@@ -1,0 +1,305 @@
+{
+  "suite": "springbench-physics",
+  "timestamp": "2026-12-28T22:33:36.779Z",
+  "node": "v24.14.0",
+  "total": 59,
+  "passed": 59,
+  "failed": 0,
+  "results": [
+    {
+      "name": "natural: ω₀ = √(k/m) = 10 rad/s at m=2, k=200",
+      "pass": true,
+      "detail": "ω₀=10.000000000"
+    },
+    {
+      "name": "natural: f₀ = ω₀/2π = 1.591549 Hz",
+      "pass": true,
+      "detail": "f₀=1.591549431 Hz"
+    },
+    {
+      "name": "damping ratio: ζ = c/(2√(mk)) = 0.050000",
+      "pass": true,
+      "detail": "ζ=0.050000000"
+    },
+    {
+      "name": "critical damping coefficient c_c = 2√(mk) = 40.00 N·s/m",
+      "pass": true,
+      "detail": "c_c=40.000"
+    },
+    {
+      "name": "damped frequency/period: T_d = 0.629105 s for ζ=0.05",
+      "pass": true,
+      "detail": "T_d=0.629105405 s, ω_d=9.987492178 rad/s"
+    },
+    {
+      "name": "quality factor Q = 1/(2ζ) = 10",
+      "pass": true,
+      "detail": "Q=10.000"
+    },
+    {
+      "name": "regimes: under / critical / over selected at ζ<1, =1, >1",
+      "pass": true,
+      "detail": "under/critical/over"
+    },
+    {
+      "name": "free analytic satisfies initial conditions x(0)=x₀, v(0)=v₀ in all regimes",
+      "pass": true,
+      "detail": "3 regimes at t=0"
+    },
+    {
+      "name": "resonance: ζ=0.1 → f_r=1.575554 Hz, X_max=0.251259 m for F₀=10 N",
+      "pass": true,
+      "detail": "f_r=1.575553553 Hz, X_max=0.251259454 m"
+    },
+    {
+      "name": "resonance disappears for ζ ≥ 1/√2",
+      "pass": true,
+      "detail": "ζ=0.7072 → no peak"
+    },
+    {
+      "name": "transmissibility at r=√2 is exactly 1 for every damping ratio",
+      "pass": true,
+      "detail": "T(√2)=1 across ζ"
+    },
+    {
+      "name": "isolation example: T=0.11308736, X=0.056544 mm, static sag=3.923 mm",
+      "pass": true,
+      "detail": "T=0.113087, X=0.056544 mm, sag=3.923 mm, r=3.141593"
+    },
+    {
+      "name": "isolation region flag r>√2 and T<1 at r=3",
+      "pass": true,
+      "detail": "T(3.1416)=0.1131, T(1.2)>1"
+    },
+    {
+      "name": "base-excitation phasor has the correct sign at t=0 and quarter period",
+      "pass": true,
+      "detail": "F(0)=Yk, F(T/4)=−Ycω"
+    },
+    {
+      "name": "under-damped free response: RK4 matches closed form to 1e-8 over 6 s",
+      "pass": true,
+      "detail": "max |Δx|=9.21e-11, max |Δv|=9.18e-10"
+    },
+    {
+      "name": "free response with non-zero initial velocity matches closed form",
+      "pass": true,
+      "detail": "max |Δx|=7.00e-11"
+    },
+    {
+      "name": "critically damped response matches (C+Dt)e^{-ω₀t}",
+      "pass": true,
+      "detail": "max |Δx|=1.46e-11"
+    },
+    {
+      "name": "over-damped response matches two real exponential roots",
+      "pass": true,
+      "detail": "max |Δx|=7.10e-11"
+    },
+    {
+      "name": "semi-implicit Euler is stable but less accurate than RK4 at the same step",
+      "pass": true,
+      "detail": "RK4 9.21e-11 vs Euler 7.48e-4"
+    },
+    {
+      "name": "time-step refinement reduces Euler error by about half",
+      "pass": true,
+      "detail": "error ratio 1/1000→1/2000 = 2.001"
+    },
+    {
+      "name": "measured period of the standard preset matches T_d to 1e-3 s",
+      "pass": true,
+      "detail": "T_meas=0.629105 s"
+    },
+    {
+      "name": "log-decrement measurement recovers ζ=0.0500 within 1e-3",
+      "pass": true,
+      "detail": "ζ_meas=0.05000, δ=0.31452"
+    },
+    {
+      "name": "force-excited transient+steady response matches full analytic solution",
+      "pass": true,
+      "detail": "max |Δx|=3.24e-11, max |Δv|=3.07e-10"
+    },
+    {
+      "name": "forced steady-state fit at resonance: amplitude 0.251259 m",
+      "pass": true,
+      "detail": "fit=0.251259 m, theory=0.251259 m"
+    },
+    {
+      "name": "forced phase lag at resonance is 84.21° and matches fit",
+      "pass": true,
+      "detail": "φ=84.2125°"
+    },
+    {
+      "name": "forcing an exact resonant frequency shows linear growth at ζ=0 and no NaN",
+      "pass": true,
+      "detail": "bounded growth to |x|=0.1953 m in 8 s"
+    },
+    {
+      "name": "base-excitation transient+steady response matches full analytic solution",
+      "pass": true,
+      "detail": "max |Δx|=1.47e-10"
+    },
+    {
+      "name": "base-excitation simulation measures T=0.113087 vs theory 0.113087",
+      "pass": true,
+      "detail": "T_meas=0.113087"
+    },
+    {
+      "name": "settling time for ζ=0.1 is 8 s and for ζ=0.0125 is 12.8 s",
+      "pass": true,
+      "detail": "8.00 s / 12.80 s"
+    },
+    {
+      "name": "numerical sweep over 17 r points: max relative deviation <0.5% (force)",
+      "pass": true,
+      "detail": "17/17, max rel error 0.0053% at r=1.19375"
+    },
+    {
+      "name": "numerical sweep over 17 r points: max relative deviation <0.5% (base)",
+      "pass": true,
+      "detail": "17/17, max rel error 0.0211% at r=1.0875"
+    },
+    {
+      "name": "Duffing period from elliptic integral matches RK4 at A=0.05…0.25",
+      "pass": true,
+      "detail": "0.05 m → 0.616876 s; 0.1 m → 0.586118 s; 0.18 m → 0.516587 s; 0.25 m → 0.453631 s"
+    },
+    {
+      "name": "Duffing period decreases with amplitude (hardening)",
+      "pass": true,
+      "detail": "0.6169 > 0.5861 > 0.5166 > 0.4536"
+    },
+    {
+      "name": "Duffing amplitude recovered from energy is the inverse of E(A)",
+      "pass": true,
+      "detail": "3 amplitudes round-trip"
+    },
+    {
+      "name": "x₀=0.12555 m is the 0.900·T₀ working point of task #4",
+      "pass": true,
+      "detail": "T(0.12555)=0.565489 s, T/T₀=0.90000"
+    },
+    {
+      "name": "conservative Duffing energy is preserved over 60 s",
+      "pass": true,
+      "detail": "max relative energy drift 1.58e-10"
+    },
+    {
+      "name": "forced Duffing: energy balance ΔE = W_drive − W_damping to 1e-5",
+      "pass": true,
+      "detail": "E: 1.1000→2.0157 J, drive 31.1981, damping 30.2824, rel residual 6.93e-7"
+    },
+    {
+      "name": "Coulomb friction model stops exactly and stays inside |x|≤f_c/k",
+      "pass": true,
+      "detail": "x_final=-0.000531 m, |x|≤0.003 m"
+    },
+    {
+      "name": "Coulomb friction stops within 8 s (permanent stick at ~6.6 s)",
+      "pass": true,
+      "detail": "last non-zero velocity at t=6.610 s"
+    },
+    {
+      "name": "dry friction dissipates nearly all energy (initial 2.25 J → <1e-3 J)",
+      "pass": true,
+      "detail": "E_final=2.82e-5 J"
+    },
+    {
+      "name": "Coulomb rest state has no numerical creep (t=40 s vs t=60 s)",
+      "pass": true,
+      "detail": "x(40)=x(60)=-0.000531 m"
+    },
+    {
+      "name": "friction time step refinement changes stop position by <0.1 mm",
+      "pass": true,
+      "detail": "Δx=6.68e-6 m, Δt_stop=-0.015 s"
+    },
+    {
+      "name": "first half-cycle amplitude loss is about 2f_c/k plus viscous loss",
+      "pass": true,
+      "detail": "A₀→|A₁|=0.00830 m (2f_c/k=0.006 m)"
+    },
+    {
+      "name": "with f_c=0 the same system still oscillates at 40 s",
+      "pass": true,
+      "detail": "v(40)=1.72e-1 m/s (residual free oscillation)"
+    },
+    {
+      "name": "simulate is deterministic for repeated identical runs",
+      "pass": true,
+      "detail": "601 identical samples"
+    },
+    {
+      "name": "sampling emits t=0 and 5 ms samples (201 points for 1 s)",
+      "pass": true,
+      "detail": "201 samples, 5 ms spacing"
+    },
+    {
+      "name": "sample period does not have to divide dt (samples use actual state time)",
+      "pass": true,
+      "detail": "34 aligned samples"
+    },
+    {
+      "name": "measurePeriod / fitHarmonic return null-like results when data are insufficient",
+      "pass": true,
+      "detail": "insufficient data handled"
+    },
+    {
+      "name": "extreme parameter set stays finite over 2 s (no NaN/Infinity)",
+      "pass": true,
+      "detail": "1001 finite samples"
+    },
+    {
+      "name": "energy is conserved for a smooth forced nonlinear case at tiny step",
+      "pass": true,
+      "detail": "max work-energy residual 3.83e-7"
+    },
+    {
+      "name": "status() reports finite acceleration, energy and base displacement",
+      "pass": true,
+      "detail": "a=1.250 m/s², E=0.000 J"
+    },
+    {
+      "name": "data.js exports version 1.0.0, 7 presets, 4 tasks and 11 parameters",
+      "pass": true,
+      "detail": "7 presets, 4 tasks, 11 params"
+    },
+    {
+      "name": "preset/task/parameter/readout identifiers are unique",
+      "pass": true,
+      "detail": "7+4+11 ids unique"
+    },
+    {
+      "name": "lab-scenario.json matches data.js scenario and task targets",
+      "pass": true,
+      "detail": "8 shared fields"
+    },
+    {
+      "name": "reference presets match the stated scenario defaults and pass their target",
+      "pass": true,
+      "detail": "isolation T=0.1131, resonance f=1.5755 Hz"
+    },
+    {
+      "name": "task setups are disjoint from their passing targets where intended",
+      "pass": true,
+      "detail": "all three start off-target"
+    },
+    {
+      "name": "task lock lists only existing parameter/integrator/dt ids and leave one adjustable control",
+      "pass": true,
+      "detail": "4 lock lists valid"
+    },
+    {
+      "name": "parameter views cover exactly the three simulation kinds",
+      "pass": true,
+      "detail": "11 parameter visibility specs"
+    },
+    {
+      "name": "physics defaults and data defaults agree on the shared keys",
+      "pass": true,
+      "detail": "14 shared defaults"
+    }
+  ]
+}
