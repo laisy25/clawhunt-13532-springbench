@@ -2,6 +2,8 @@
 
 **一道完整的「弹簧振子 · Visual Coding 物理与工程仿真 · 专家」题包**：原始需求（四轮演进）、输入素材、可运行参考成品、可判定验收 rubric 四部分齐全，另附来源/授权说明与可复跑的验证证据。
 
+- 公开仓库：<https://github.com/laisy25/clawhunt-13532-springbench>（tag `v1.0.0`）
+
 - 题目场景：精密光学平台的基础振动与隔振设计（合成场景，见 `02-inputs/lab-scenario.json`）
 - 题目类型：Visual Coding 物理与工程仿真；难度：专家
 - 包标识：`springbench-1.0.0`；ClawHunt 订单 `#13532`（题目标签 `#04521`）
